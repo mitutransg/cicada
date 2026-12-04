@@ -665,6 +665,10 @@ static class Tests
         Equal("en", Languages.FromSystem("en-GB"), "system en");
         Equal("Simplified Chinese", Languages.EnglishName("zh-CN"), "english name");
         Equal("Japanese", Languages.EnglishName("ja"), "english name ja");
+        Equal("Vietnamese", Languages.EnglishName("vi"), "english name vi");
+        Equal("vi", Languages.Normalize("vi-VN", "en"), "normalize vi-VN");
+        Equal(true, Languages.Targets.Any(t => t.Code == "vi") && Languages.Sources.Any(s => s.Code == "vi"), "vietnamese listed");
+        Equal(true, VoiceCatalog.Sample("vi").StartsWith("Cảm ơn"), "vietnamese sample");
         Equal("01:05", Languages.Clock(65.9), "clock"); Equal("1:00:01", Languages.Clock(3601), "clock hours");
     }
 

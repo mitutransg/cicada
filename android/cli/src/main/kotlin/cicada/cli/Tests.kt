@@ -403,6 +403,10 @@ object Tests {
         equal("en", Languages.fromSystem("en-GB"), "system en")
         equal("Simplified Chinese", Languages.englishName("zh-CN"), "english name")
         equal("Japanese", Languages.englishName("ja"), "english name ja")
+        equal("Vietnamese", Languages.englishName("vi"), "english name vi")
+        equal("vi", Languages.normalize("vi-VN", "en"), "normalize vi-VN")
+        equal(true, Languages.targets.any { it.code == "vi" } && Languages.sources.any { it.code == "vi" }, "vietnamese listed")
+        equal("Tiếng Việt", VoiceCatalog.title("vi"), "voice title vi")
         equal("01:05", Languages.clock(65.9), "clock"); equal("1:00:01", Languages.clock(3601.0), "clock hours")
     }
 
